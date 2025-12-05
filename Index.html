@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalkulator C1 V1</title>
+
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f2f2f2;
+        padding: 20px;
+        max-width: 500px;
+        margin: auto;
+    }
+    h2 { text-align: center; }
+    input, button {
+        width: 100%; padding: 12px; margin-top: 10px;
+        font-size: 18px; border-radius: 8px; border: 1px solid #ccc;
+    }
+    button {
+        background: #0066ff; color: #fff; border: none; cursor: pointer;
+    }
+    #result {
+        margin-top: 20px; font-size: 18px; text-align: center; font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<h2>Kalkulator C₁·V₁ = C₂·V₂</h2>
+
+<input id="C1" type="number" step="any" placeholder="C1">
+<input id="V1" type="number" step="any" placeholder="V1">
+<input id="C2" type="number" step="any" placeholder="C2">
+<input id="V2" type="number" step="any" placeholder="V2">
+
+<button onclick="calculate()">Oblicz brakującą wartość</button>
+
+<div id="result"></div>
+
+<script>
+function calculate() {
+    let C1 = parseFloat(document.getElementById("C1").value);
+    let V1 = parseFloat(document.getElementById("V1").value);
+    let C2 = parseFloat(document.getElementById("C2").value);
+    let V2 = parseFloat(document.getElementById("V2").value);
+
+    let values = [C1, V1, C2, V2];
+    let emptyCount = values.filter(v => isNaN(v)).length;
+
+    if (emptyCount !== 1) {
+        document.getElementById("result").innerText =
+            "Podaj dokładnie jedną pustą wartość!";
+        return;
+    }
+
+    if (isNaN(C1)) C1 = (C2 * V2) / V1;
+    else if (isNaN(V1)) V1 = (C2 * V2) / C1;
+    else if (isNaN(C2)) C2 = (C1 * V1) / V2;
+    else if (isNaN(V2)) V2 = (C1 * V1) / C2;
+
+    document.getElementById("result").innerText =
+        `C1 = ${C1},  V1 = ${V1},  C2 = ${C2},  V2 = ${V2}`;
+}
+</script>
+
+</body>
+</html>
